@@ -2,6 +2,14 @@ from pydantic import BaseModel
 from datetime import datetime
 from typing import Any, Optional
 
+class ScanCreate(BaseModel):
+    filename: str
+    prediction: Any  # Allows Python dict mapping for your JSON field
+
+class ScanUpdate(BaseModel):
+    status: Optional[str] = None
+
+
 class ScanBase(BaseModel):
     filename: str
 
